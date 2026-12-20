@@ -33,9 +33,9 @@ def main(filename):
             if ptr == len(data):
                 data.append(0)
         elif command[i] == '+':
-            data[ptr] += 1
+            data[ptr] = (data[ptr] + 1) % 256
         elif command[i] == '-':
-            data[ptr] -= 1
+            data[ptr] = (data[ptr] - 1) % 256
         elif command[i] == '.':
             sys.stdout.write(chr(data[ptr]))
         elif command[i] == ',':
